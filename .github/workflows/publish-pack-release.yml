@@ -1,0 +1,26 @@
+name: Publish pack release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (for example, 1.0.0 or v1.0.0)"
+        required: true
+        type: string
+      publish_modrinth:
+        description: "Publish this pack to Modrinth"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Package and publish
+    uses: RandomGgames/release-minecraft-pack-workflow/.github/workflows/publish-pack-release.yml@main
+    with:
+      tag: ${{ inputs.tag }}
+      publish_modrinth: ${{ inputs.publish_modrinth }}
+    secrets: inherit
